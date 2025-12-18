@@ -1,0 +1,71 @@
+---
+// Frontmatter de Astro
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+const faqs: FAQItem[] = [
+  {
+    question: "¿Cómo sé si necesito terapia psicológica?",
+    answer: "Si estás experimentando dificultades emocionales que afectan tu vida diaria, relaciones o bienestar general, la terapia puede ayudarte. Signos comunes incluyen ansiedad persistente, cambios de humor, dificultad para manejar el estrés, problemas en relaciones o sentimientos de vacío."
+  },
+  {
+    question: "¿Cuánto duran las sesiones y con qué frecuencia son?",
+    answer: "Las sesiones tienen una duración de 50-60 minutos. La frecuencia inicial suele ser semanal, ajustándose según el progreso y necesidades específicas. En fases de mantenimiento, pueden espaciarse a quincenales o mensuales."
+  },
+  {
+    question: "¿Qué diferencia hay entre terapia online y presencial?",
+    answer: "La efectividad es similar en ambas modalidades. La terapia online ofrece flexibilidad geográfica y horaria, mientras que la presencial puede generar mayor sensación de conexión en el espacio físico. Elijo la modalidad según tus preferencias y comodidad."
+  },
+  {
+    question: "¿Cómo es la primera sesión?",
+    answer: "La primera sesión es un espacio para conocernos, donde podrás compartir lo que te motiva a buscar terapia y establecer objetivos. También aclararemos dudas sobre el proceso, confidencialidad y frecuencia de sesiones."
+  },
+  {
+    question: "¿Trabajás con obras sociales?",
+    answer: "Actualmente trabajo de forma particular, lo que me permite dedicar tiempo completo a cada paciente sin restricciones de sesiones. Sin embargo, puedo proporcionarte factura para que gestiones el reintegro según tu cobertura."
+  },
+  {
+    question: "¿Qué abordaje terapéutico utilizás?",
+    answer: "Mi enfoque integra técnicas de la terapia cognitivo-conductual con perspectivas humanistas. Esto significa que trabajo tanto en modificar patrones de pensamiento y conducta como en fomentar el autoconocimiento y crecimiento personal, adaptándome a tus necesidades específicas."
+  }
+];
+---
+
+<section id="preguntas" class="faq">
+    <div class="container">
+        <div class="section-title">
+            <h2>Preguntas Frecuentes</h2>
+            <p>Resuelvo tus dudas sobre el proceso terapéutico</p>
+        </div>
+        
+        <div class="faq-container">
+            {faqs.map((faq, index) => {
+                // IMPORTANTE: Guardar el elemento en una variable para evitar el error de `key`
+                const faqItem = (
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>{faq.question}</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>{faq.answer}</p>
+                        </div>
+                    </div>
+                );
+                
+                // Asignar el key a la propiedad interna de Astro
+                faqItem.key = index;
+                return faqItem;
+            })}
+        </div>
+        
+        <div class="faq-cta">
+            <p>¿Tienes otra pregunta? No dudes en contactarme directamente</p>
+            <a href="#contacto" class="cta-button">
+                <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+            </a>
+        </div>
+    </div>
+</section>

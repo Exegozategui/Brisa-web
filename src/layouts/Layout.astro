@@ -1,0 +1,92 @@
+
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lic. Brisa Macaganan - Psicóloga en Maipú, Mendoza</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="/styles/global.css" />
+</head>
+<body>
+    <slot />
+    
+    <!-- Scripts globales - CORREGIDO -->
+    <script>
+        // Script para el menú móvil
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (mobileMenuBtn && navLinks) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                });
+                
+                // Cerrar menú al hacer clic en un enlace
+                const navLinksItems = document.querySelectorAll('.nav-links a');
+                navLinksItems.forEach(link => {
+                    link.addEventListener('click', () => {
+                        navLinks.classList.remove('active');
+                    });
+                });
+            }
+            
+            // Script para FAQ
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            if (faqQuestions.length > 0) {
+                faqQuestions.forEach(question => {
+                    question.addEventListener('click', (event) => {
+                        const faqItem = (event.currentTarget as HTMLElement).parentElement;
+                        if (faqItem) {
+                            faqItem.classList.toggle('active');
+                            
+                            // Cerrar otras preguntas abiertas
+                            document.querySelectorAll('.faq-item.active').forEach(item => {
+                                if (item !== faqItem) {
+                                    item.classList.remove('active');
+                                }
+                            });
+                        }
+                    });
+                });
+            }
+            
+            // Smooth scroll para enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', (event) => {
+                    const href = (event.currentTarget as HTMLAnchorElement).getAttribute('href');
+                    
+                    if (href !== '#' && href?.startsWith('#')) {
+                        event.preventDefault();
+                        
+                        const targetId = href.substring(1);
+                        const targetElement = document.getElementById(targetId);
+                        
+                        if (targetElement) {
+                            const headerHeight = document.querySelector('header')?.clientHeight || 80;
+                            const targetPosition = targetElement.offsetTop - headerHeight;
+                            
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

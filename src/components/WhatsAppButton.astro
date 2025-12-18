@@ -1,0 +1,19 @@
+---
+// Frontmatter de Astro
+const phoneNumber = "542611234567"; // Número sin símbolos
+const message = "Hola, me contacto desde tu web. Me gustaría obtener más información sobre tus servicios psicológicos.";
+---
+
+<div class="whatsapp-button">
+    <a 
+        href={`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`} 
+        target="_blank" 
+        rel="noopener noreferrer"
+        aria-label="Contactar por WhatsApp"
+    >
+        <i class="fab fa-whatsapp"></i>
+        <span>Contactar</span>
+    </a>
+</div>
+
+

@@ -1,0 +1,147 @@
+---
+// Importación de componentes
+import '../styles/global.css';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import FAQ from '../components/FAQ.astro';
+import Location from '../components/Location.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+
+---
+
+<Layout>
+    <Header />
+    <Hero />
+    <About />
+    <FAQ />
+    <Location />
+    
+    <!-- Sección de contacto final -->
+    <section id="contacto" class="contact-final">
+        <div class="container">
+            <div class="contact-final-content">
+                <h2>Da el primer paso hacia tu bienestar</h2>
+                <p>Estoy aquí para acompañarte en tu proceso de crecimiento personal. Contactame para agendar tu primera sesión o resolver cualquier duda.</p>
+                
+                <div class="contact-final-buttons">
+                    <a href="https://wa.me/542611234567?text=Hola,%20me%20contacto%20desde%20tu%20web.%20Me%20gustaría%20obtener%20más%20información%20sobre%20tus%20servicios%20psicológicos." 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="cta-button whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="tel:+542611234567" class="cta-button secondary">
+                        <i class="fas fa-phone"></i> Llamar ahora
+                    </a>
+                    <a href="mailto:contacto@brisamacaganan.com" class="cta-button secondary">
+                        <i class="fas fa-envelope"></i> Email
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <style>
+            .contact-final {
+                background: linear-gradient(135deg, var(--green-apple-light) 0%, var(--green-apple) 100%);
+                padding: 100px 0;
+                text-align: center;
+                color: white;
+            }
+            
+            .contact-final h2 {
+                color: white;
+                font-size: 2.5rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .contact-final p {
+                font-size: 1.2rem;
+                max-width: 700px;
+                margin: 0 auto 3rem;
+                opacity: 0.9;
+            }
+            
+            .contact-final-buttons {
+                display: flex;
+                gap: 1rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .whatsapp-btn {
+                background-color: #25D366;
+                border-color: #25D366;
+            }
+            
+            .whatsapp-btn:hover {
+                background-color: #128C7E;
+                border-color: #128C7E;
+            }
+            
+            .contact-final .cta-button.secondary {
+                background-color: transparent;
+                color: white;
+                border: 2px solid white;
+            }
+            
+            .contact-final .cta-button.secondary:hover {
+                background-color: rgba(255, 255, 255, 0.2);
+            }
+            
+            @media (max-width: 768px) {
+                .contact-final h2 {
+                    font-size: 2rem;
+                }
+            }
+        </style>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-brain"></i>
+                <div>
+                    <h3>Lic. Brisa Macaganan</h3>
+                    <p>Psicología Integral en Maipú, Mendoza</p>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#sobre-mi">Sobre Mí</a>
+                <a href="#preguntas">FAQ</a>
+                <a href="#ubicacion">Ubicación</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+            
+            <div class="footer-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Lic. Brisa Macaganan. Todos los derechos reservados.</p>
+            <p>Matrícula Provincial: MP-12345</p>
+        </div>
+        
+        <!-- Agregar los créditos aquí -->
+        <div class="credits">
+            <p>
+                Made with <span class="heart">❤️</span> by 
+                <a href="https://asterbizz.com/" target="_blank" rel="noopener noreferrer">
+                    Asterbizz
+                </a>
+            </p>
+        </div>
+    </div>
+</footer>
+    
+    <!-- Botón de WhatsApp flotante -->
+    <WhatsAppButton />
+</Layout>
